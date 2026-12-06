@@ -111,3 +111,61 @@ body::before,body::after{animation:frost-shimmer 6s ease-in-out infinite alterna
 
 /* Public Review Tree */
 .review-main{padding-top:58px;padding-bottom:100px}.review-heading{text-align:center;max-width:720px;margin:0 auto 42px}.review-heading h1{font:900 clamp(42px,5vw,60px)/1.1 'Nunito';letter-spacing:-2px;color:#685775;margin:13px 0}.review-heading .lead{margin:0 auto;font-size:16px}.review-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}.tree-panel,.review-form-card{border:1px solid #d9e8f0;border-radius:26px;background:#ffffffdf;box-shadow:0 15px 45px #9ebfd32b;padding:26px}.tree-panel{text-align:center;background:radial-gradient(ellipse at 50% 15%,#effaff 0,#fff 72%);overflow:hidden}.tree-topper{color:#e9bd69;font-size:28px;margin-bottom:-10px;text-shadow:0 0 12px #f6df9c}.review-tree{height:430px;max-width:460px;margin:auto;position:relative;isolation:isolate}.tree-layer{position:absolute;left:50%;transform:translateX(-50%);background:linear-gradient(140deg,#a8d8c4,#76b99e 60%,#589b83);filter:drop-shadow(0 10px 8px #669e8b35);clip-path:polygon(50% 0,100% 100%,0 100%)}.layer-one{top:8%;width:44%;height:34%}.layer-two{top:27%;width:66%;height:38%}.layer-three{top:48%;width:88%;height:43%}.tree-star{position:absolute;z-index:2;top:1%;left:50%;transform:translateX(-50%);font-size:36px;color:#e9c56f;text-shadow:0 0 12px #f5dca0}.tree-trunk{position:absolute;z-index:-1;bottom:0;left:43%;width:14%;height:16%;background:linear-gradient(90deg,#a97962,#c99b7e,#a97962);border-radius:5px}.ornaments{position:absolute;inset:12% 9% 12%;z-index:3}.hanging-ornament{position:absolute;width:34px;height:38px;border:2px solid #ffffffd9;border-radius:48% 48% 50% 50%;background:radial-gradient(circle at 30% 25%,#fff,transparent 24%),var(--ornament-color);box-shadow:0 4px 9px #3c6a5944,inset -4px -5px 8px #00000012;cursor:pointer;animation:ornament-sway 3s ease-in-out infinite alternate}.hanging-ornament:before{content:"";position:absolute;width:9px;height:6px;border:2px solid #c5a86e;border-bottom:0;border-radius:5px 5px 0 0;left:10px;top:-8px}.ornament-stars{font-size:7px;white-space:nowrap;color:#fff;text-shadow:0 1px 2px #805d6b;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}@keyframes ornament-sway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}.tree-caption{font-size:12px;color:#8e9eaa;margin:8px 0 0}.review-form-card h2,.recent-reviews h2{font:900 27px 'Nunito';color:#685775;margin:6px 0 20px}.review-form-card label{display:block;font-size:13px;font-weight:800;color:#766681;margin:15px 0 7px}.review-form-card label span{font-weight:500;color:#a99bac}.review-form-card input,.review-form-card textarea{width:100%;border:1px solid #e2dce9;border-radius:13px;background:#fff;padding:12px 14px;color:#62576b;font:14px 'DM Sans';outline:none}.review-form-card input:focus,.review-form-card textarea:focus{border-color:#a9cfe3;box-shadow:0 0 0 3px #dff1fa}.star-picker{display:flex;gap:6px}.star-picker button{border:0;background:#eef3f6;color:#c7d0d7;border-radius:10px;width:40px;height:39px;font-size:23px;cursor:pointer}.star-picker button.chosen{background:#fff4d9;color:#e6b84f}.review-form-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px}.review-form-bottom small{color:#a99bac}.review-form-bottom button{border:0;cursor:pointer}.review-form-bottom button:disabled{opacity:.6;cursor:wait}.review-status{font-size:12px;color:#8d8197;min-height:20px;margin:14px 0 0}.recent-reviews{margin-top:62px}.recent-reviews h2{margin-bottom:18px}.review-list{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.review-note{background:#ffffffdc;border:1px solid #e5e2ed;border-radius:17px;padding:17px;box-shadow:0 7px 20px #a9c2d01c}.review-note-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.review-note-top strong{font:800 14px 'Nunito';color:#70607d}.review-note-stars{color:#e2b653;white-space:nowrap;font-size:13px}.review-note p{font-size:13px;color:#897e91;line-height:1.65;overflow-wrap:anywhere}.review-note small{font-size:10px;color:#b0a5b5}@media(max-width:800px){.review-layout{grid-template-columns:1fr}.review-list{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.review-list{grid-template-columns:1fr}.review-tree{height:350px}.tree-panel,.review-form-card{padding:19px}.review-form-bottom{align-items:flex-start;flex-direction:column}}
+
+
+/* Spike brand motion: gentle heartbeat plus a tiny side-to-side sway for the icon */
+@keyframes spike-heartbeat {
+  0%, 100% { scale: 1; }
+  12% { scale: 1.08; }
+  24% { scale: 1; }
+  36% { scale: 1.06; }
+  48% { scale: 1; }
+}
+@keyframes spike-sway {
+  0%, 100% { rotate: 0deg; }
+  25% { rotate: -7deg; }
+  75% { rotate: 7deg; }
+}
+.brand-image {
+  transform-origin: 50% 65%;
+  animation: spike-heartbeat 2.4s ease-in-out infinite, spike-sway 3.8s ease-in-out infinite;
+}
+.brand-banner {
+  transform-origin: 50% 55%;
+  animation: spike-heartbeat 2.8s ease-in-out infinite;
+}
+.bot-avatar-image {
+  width: 92px;
+  height: 92px;
+  object-fit: cover;
+  border-radius: 28px;
+  margin: 28px auto 13px;
+  display: block;
+  box-shadow: 0 12px 25px #d9b6df88;
+  transform-origin: 50% 65%;
+  animation: spike-heartbeat 2.5s ease-in-out infinite, spike-sway 4s ease-in-out infinite;
+}
+
+/* Keep the hero copy and mascot card in separate, non-overlapping columns. */
+.hero {
+  grid-template-columns: minmax(0, 1.12fr) minmax(340px, .88fr);
+  gap: clamp(28px, 4vw, 58px);
+}
+.hero-copy { min-width: 0; max-width: 620px; position: relative; z-index: 1; }
+.hero-copy .lead { max-width: 100%; overflow-wrap: break-word; }
+.hero-art { min-width: 0; width: 100%; }
+.bot-card { max-width: calc(100% - 24px); }
+@media (max-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(280px, .85fr); gap: 24px; }
+  .hero h1 { font-size: clamp(42px, 5.2vw, 58px); letter-spacing: -2px; }
+  .hero-art { transform: scale(.92); }
+}
+@media (max-width: 720px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-top: 38px; }
+  .hero-copy { max-width: 100%; }
+  .hero-art { height: 370px; transform: none; margin: 0; }
+  .bot-card { width: min(290px, 86vw); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-image, .brand-banner, .bot-avatar-image { animation: none !important; }
+}
