@@ -1,0 +1,16 @@
+.status-main { min-height: 62vh; padding: 5rem 0 6rem; }
+.status-heading { text-align: center; max-width: 720px; margin: 0 auto 2.4rem; }
+.status-heading .eyebrow { justify-content: center; }
+.status-heading h1 { margin: .7rem 0; }
+.status-heading p { color: var(--muted, #a8a9bd); }
+.status-panel { max-width: 760px; margin: 0 auto; padding: clamp(1.5rem, 4vw, 2.5rem); border: 1px solid rgba(190,180,255,.24); border-radius: 28px; background: rgba(24,25,42,.82); box-shadow: 0 24px 80px rgba(0,0,0,.2); text-align: center; }
+.status-orb { width: 18px; height: 18px; border-radius: 50%; margin: 0 auto 1.1rem; background: #9295a5; box-shadow: 0 0 0 8px rgba(146,149,165,.13), 0 0 28px rgba(146,149,165,.45); }
+.status-panel[data-status="operational"] .status-orb { background: #54d99a; box-shadow: 0 0 0 8px rgba(84,217,154,.13), 0 0 28px rgba(84,217,154,.5); }
+.status-panel[data-status="maintenance"] .status-orb { background: #f3c65d; box-shadow: 0 0 0 8px rgba(243,198,93,.13), 0 0 28px rgba(243,198,93,.5); }
+.status-panel[data-status="major_outage"] .status-orb { background: #ff6d82; box-shadow: 0 0 0 8px rgba(255,109,130,.13), 0 0 28px rgba(255,109,130,.5); }
+.status-panel h2 { margin: .4rem 0 .8rem; font-size: clamp(1.7rem, 4vw, 2.4rem); }
+.status-message { max-width: 580px; margin: 0 auto; color: var(--muted, #b8b8c9); line-height: 1.75; }
+.status-meta { display: flex; justify-content: center; gap: .5rem; flex-wrap: wrap; margin-top: 1.7rem; color: var(--muted, #a8a9bd); font-size: .88rem; }
+.status-refresh { margin-top: 1.6rem; color: var(--muted, #a8a9bd); font-size: .82rem; }
+.status-error { color: #ff9aaa; }
+@media (max-width: 600px) { .status-main { padding: 3.5rem 0 4rem; } }
