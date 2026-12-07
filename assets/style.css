@@ -169,3 +169,14 @@ body::before,body::after{animation:frost-shimmer 6s ease-in-out infinite alterna
 @media (prefers-reduced-motion: reduce) {
   .brand-image, .brand-banner, .bot-avatar-image { animation: none !important; }
 }
+
+
+/* A small seasonal note from Spike's creator */
+.creator-note{padding-top:10px;padding-bottom:42px}
+.creator-note-card{position:relative;max-width:760px;margin:0 auto;padding:30px 34px 28px;border:1px solid #ead9ed;border-radius:24px;background:linear-gradient(125deg,#fffaf0 0%,#fff5fa 48%,#f2f8ff 100%);box-shadow:0 12px 34px #d8bfd033;text-align:center;overflow:hidden}
+.creator-note-kicker{font-size:10px;font-weight:800;letter-spacing:1.7px;color:#b184b0}
+.creator-note-icon{width:40px;height:40px;margin:13px auto 8px;display:grid;place-items:center;border-radius:14px;background:#fceaf2;color:#bd8bb0;font-size:21px}
+.creator-note-card h2{font:900 clamp(24px,3.5vw,32px)/1.2 'Nunito';letter-spacing:-.7px;color:#685775;margin:8px 0 12px}
+.creator-note-card p{max-width:590px;margin:0 auto;color:#8f8298;font-size:14px;line-height:1.8}
+.creator-note-signoff{margin-top:16px;color:#a17db7;font:700 italic 13px 'Nunito'}
+@media(max-width:600px){.creator-note-card{padding:25px 20px}.creator-note{padding-bottom:30px}}
