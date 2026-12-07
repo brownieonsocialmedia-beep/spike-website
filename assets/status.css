@@ -13,4 +13,22 @@
 .status-meta { display: flex; justify-content: center; gap: .5rem; flex-wrap: wrap; margin-top: 1.7rem; color: var(--muted, #a8a9bd); font-size: .88rem; }
 .status-refresh { margin-top: 1.6rem; color: var(--muted, #a8a9bd); font-size: .82rem; }
 .status-error { color: #ff9aaa; }
-@media (max-width: 600px) { .status-main { padding: 3.5rem 0 4rem; } }
+.status-history { max-width: 760px; margin: 3.5rem auto 0; }
+.history-heading { text-align: center; margin-bottom: 1.5rem; }
+.history-heading .eyebrow { justify-content: center; }
+.history-heading h2 { margin: .55rem 0; font-size: clamp(1.55rem, 3vw, 2rem); }
+.history-heading p { color: var(--muted, #a8a9bd); margin: 0; }
+.history-list { display: grid; gap: .85rem; }
+.history-item { display: grid; grid-template-columns: 42px minmax(0,1fr); gap: .9rem; padding: 1.15rem 1.25rem; border: 1px solid rgba(190,180,255,.18); border-radius: 20px; background: rgba(24,25,42,.62); }
+.history-icon { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 13px; background: rgba(190,180,255,.1); font-size: 1.15rem; }
+.history-item[data-category="incident"] .history-icon { background: rgba(255,109,130,.12); }
+.history-item[data-category="improvement"] .history-icon { background: rgba(84,217,154,.12); }
+.history-item[data-category="maintenance"] .history-icon { background: rgba(243,198,93,.12); }
+.history-item h3 { margin: 0 0 .25rem; font-size: 1rem; }
+.history-item p { margin: 0; color: var(--muted, #b8b8c9); line-height: 1.6; overflow-wrap: anywhere; }
+.history-meta { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; margin-top: .55rem; color: var(--muted, #a8a9bd); font-size: .78rem; }
+.history-tag { padding: .16rem .55rem; border-radius: 999px; background: rgba(190,180,255,.12); }
+.history-tag[data-state="ongoing"] { color: #ffd77a; }
+.history-tag[data-state="resolved"] { color: #7de5b1; }
+.history-empty { text-align: center; padding: 1.5rem; color: var(--muted, #a8a9bd); border: 1px dashed rgba(190,180,255,.22); border-radius: 18px; }
+@media (max-width: 600px) { .status-main { padding: 3.5rem 0 4rem; } .history-item { padding: 1rem; grid-template-columns: 36px minmax(0,1fr); gap: .7rem; } .history-icon { width: 36px; height: 36px; } }

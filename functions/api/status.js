@@ -2,9 +2,23 @@ const OFFLINE_AFTER_MS = 90_000;
 
 export async function onRequestGet({ env }) {
   try {
-    const row = await env.Spike.prepare(
-      "SELECT status, message, updated_at, heartbeat_at FROM spike_status WHERE id = 1"
-    ).first();
+    const [row, updates] = await Promise.all([
+      env.Spike.prepare(
+        "SELECT status, message, updated_at, heartbeat_at FROM spike_status WHERE id = 1"
+      ).first(),
+      env.Spike.prepare(
+        "SELECT id, category, title, message, state, created_at FROM spike_status_updates ORDER BY id DESC LIMIT 20"
+      ).all(),
+    ]);
+
+    const history = (updates.results || []).map((item) => ({
+      id: item.id,
+      category: item.category,
+      title: item.title,
+      message: item.message,
+      state: item.state,
+      createdAt: item.created_at,
+    }));
 
     if (!row) {
       return Response.json({
@@ -13,6 +27,7 @@ export async function onRequestGet({ env }) {
         message: "Spike isn't responding right now.",
         updatedAt: null,
         heartbeatAt: null,
+        history,
       }, { headers: { "Cache-Control": "no-store" } });
     }
 
@@ -38,6 +53,7 @@ export async function onRequestGet({ env }) {
       message: isOffline ? defaultMessages.offline : (row.message || defaultMessages[status]),
       updatedAt: row.updated_at,
       heartbeatAt: row.heartbeat_at,
+      history,
     }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     return Response.json({ error: "Status is temporarily unavailable." }, {
