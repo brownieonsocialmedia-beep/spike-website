@@ -180,3 +180,84 @@ body::before,body::after{animation:frost-shimmer 6s ease-in-out infinite alterna
 .creator-note-card p{max-width:590px;margin:0 auto;color:#8f8298;font-size:14px;line-height:1.8}
 .creator-note-signoff{margin-top:16px;color:#a17db7;font:700 italic 13px 'Nunito'}
 @media(max-width:600px){.creator-note-card{padding:25px 20px}.creator-note{padding-bottom:30px}}
+
+
+/* Centered Christmas greeting card */
+.creator-note{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  width:100%;
+  padding:28px 24px 48px;
+}
+.creator-note-card{
+  width:min(100%,560px);
+  max-width:560px;
+  margin:0 auto;
+  padding:34px 38px 32px;
+  position:relative;
+  text-align:center;
+  border:2px solid #ead5c7;
+  border-radius:8px;
+  outline:1px solid rgba(190,145,130,.35);
+  outline-offset:-9px;
+  background:
+    radial-gradient(circle at 12% 12%,rgba(224,239,222,.65),transparent 24%),
+    radial-gradient(circle at 88% 88%,rgba(255,225,232,.7),transparent 25%),
+    #fffaf0;
+  box-shadow:0 16px 36px rgba(121,91,105,.16);
+  transform:rotate(0deg);
+}
+.creator-note-card:before,
+.creator-note-card:after{
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  color:#b78c75;
+  letter-spacing:9px;
+  font-size:15px;
+  white-space:nowrap;
+  pointer-events:none;
+}
+.creator-note-card:before{content:"✦  ❄  ✦";top:11px}
+.creator-note-card:after{content:"❄  ✦  ❄";bottom:8px}
+.creator-note-kicker{
+  margin-top:12px;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:2px;
+  color:#ad8b83;
+}
+.creator-note-icon{
+  width:46px;
+  height:46px;
+  margin:15px auto 10px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:#f8e7e7;
+  color:#bd8b91;
+  font-size:22px;
+}
+.creator-note-card h2{
+  font:900 clamp(24px,3.6vw,31px)/1.2 'Nunito';
+  letter-spacing:-.7px;
+  color:#765d67;
+  margin:8px 0 13px;
+}
+.creator-note-card p{
+  max-width:430px;
+  margin:0 auto;
+  color:#92818a;
+  font-size:14px;
+  line-height:1.85;
+}
+.creator-note-signoff{
+  margin:17px 0 12px;
+  color:#a47d91;
+  font:700 italic 14px 'Nunito';
+}
+@media(max-width:600px){
+  .creator-note{padding:18px 16px 34px}
+  .creator-note-card{padding:32px 24px 30px}
+}
