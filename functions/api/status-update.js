@@ -55,6 +55,11 @@ export async function onRequestPost({ request, env }) {
         return Response.json({ error: "Message must be 1–300 characters." }, { status: 400 });
       }
       const state = body.state === "ongoing" ? "ongoing" : "resolved";
+      if (body.category === "resolved") {
+        await env.Spike.prepare(
+          "UPDATE spike_status_updates SET state = 'resolved' WHERE state = 'ongoing' AND category IN ('incident', 'maintenance')"
+        ).run();
+      }
       await env.Spike.prepare(
         "INSERT INTO spike_status_updates (category, title, message, state, created_at) VALUES (?, ?, ?, ?, ?)"
       ).bind(body.category, body.title.trim(), body.message.trim(), state, now).run();
