@@ -75,6 +75,12 @@
       date.textContent = formatDate(item.createdAt);
       meta.append(category, state, date);
       content.append(heading, description, meta);
+      if (item.state === "resolved" && item.resolvedAt) {
+        const resolved = document.createElement("p");
+        resolved.className = "history-resolution";
+        resolved.textContent = `Resolved ${formatDate(item.resolvedAt)}${item.resolutionMessage ? ` — ${item.resolutionMessage}` : ""}`;
+        content.append(resolved);
+      }
       article.append(icon, content);
       historyList.append(article);
     }
