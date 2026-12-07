@@ -39,3 +39,5 @@
 .known-issue-list { display: grid; gap: .7rem; }
 .known-issue-item strong { display: block; margin-bottom: .2rem; }
 .known-issue-item p { margin: 0; color: var(--muted, #b8b8c9); line-height: 1.55; }
+
+.history-resolution { margin-top: .55rem !important; color: #7de5b1 !important; font-size: .82rem; }
