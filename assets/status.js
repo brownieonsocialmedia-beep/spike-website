@@ -7,6 +7,8 @@
   const updated = panel.querySelector("[data-status-updated]");
   const refresh = panel.querySelector("[data-status-refresh]");
   const historyList = document.querySelector("[data-history-list]");
+  const issueBox = document.querySelector("[data-known-issues]");
+  const issueList = document.querySelector("[data-known-issues-list]");
   const titles = {
     operational: "All Systems Go!",
     maintenance: "Improvements Underway",
@@ -78,6 +80,26 @@
     }
   }
 
+  function renderKnownIssues(items) {
+    if (!issueBox || !issueList) return;
+    issueList.replaceChildren();
+    if (!Array.isArray(items) || items.length === 0) {
+      issueBox.hidden = true;
+      return;
+    }
+    issueBox.hidden = false;
+    for (const item of items) {
+      const entry = document.createElement("div");
+      entry.className = "known-issue-item";
+      const heading = document.createElement("strong");
+      heading.textContent = item.title || "Known issue";
+      const description = document.createElement("p");
+      description.textContent = item.message || "";
+      entry.append(heading, description);
+      issueList.append(entry);
+    }
+  }
+
   async function loadStatus() {
     try {
       const response = await fetch("/api/status", { cache: "no-store" });
@@ -91,6 +113,7 @@
       panel.classList.remove("status-error");
       refresh.textContent = "This page checks Spike's connection automatically every 30 seconds.";
       renderHistory(data.history || []);
+      renderKnownIssues(data.activeIssues || []);
     } catch {
       panel.dataset.status = "offline";
       title.textContent = "Status temporarily unavailable";
@@ -98,6 +121,7 @@
       updated.textContent = "Last status change: unavailable";
       panel.classList.add("status-error");
       if (historyList) historyList.innerHTML = '<p class="history-empty">Update history is temporarily unavailable.</p>';
+      if (issueBox) issueBox.hidden = true;
     }
   }
 

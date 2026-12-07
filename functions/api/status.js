@@ -11,7 +11,8 @@ export async function onRequestGet({ env }) {
       ).all(),
     ]);
 
-    const history = (updates.results || []).map((item) => ({
+    const updateRows = updates.results || [];
+    const history = updateRows.map((item) => ({
       id: item.id,
       category: item.category,
       title: item.title,
@@ -54,6 +55,7 @@ export async function onRequestGet({ env }) {
       updatedAt: row.updated_at,
       heartbeatAt: row.heartbeat_at,
       history,
+      activeIssues: updateRows.filter((item) => item.state === "ongoing" && ["incident", "maintenance"].includes(item.category)).map((item) => ({ title: item.title, message: item.message, category: item.category, createdAt: item.created_at })),
     }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     return Response.json({ error: "Status is temporarily unavailable." }, {
